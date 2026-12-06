@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Double annonce</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Double annonce</h1>
+      <button id="new-btn" class="primary" type="button">Nouvelle annonce</button>
+    </header>
+
+    <p id="status" role="status" aria-live="polite" hidden></p>
+
+    <!-- Liste des annonces enregistrées -->
+    <section id="list-view">
+      <p id="empty" class="muted" hidden>
+        Aucune annonce pour l’instant. Crée-en une, puis clique sur « Publier » pour ouvrir Vinted et
+        Leboncoin avec les formulaires préremplis.
+      </p>
+      <ul id="listings"></ul>
+      <div class="backup">
+        <button id="export-btn" type="button">Exporter une sauvegarde</button>
+        <button id="import-btn" type="button">Importer</button>
+        <input id="import-input" type="file" accept="application/json,.json" hidden />
+      </div>
+    </section>
+
+    <!-- Formulaire de création / modification -->
+    <section id="edit-view" hidden>
+      <form id="form" novalidate>
+        <h2 id="form-title">Nouvelle annonce</h2>
+
+        <div class="field">
+          <span class="label">Photos</span>
+          <label id="dropzone" class="dropzone">
+            <input id="photo-input" type="file" accept="image/*" multiple hidden />
+            <span>Ajouter des photos<br /><small>ou glisse-les ici</small></span>
+          </label>
+          <ul id="photos" class="photos"></ul>
+        </div>
+
+        <div class="field">
+          <label class="label" for="title">Titre</label>
+          <input id="title" type="text" autocomplete="off" required />
+        </div>
+
+        <div class="field">
+          <label class="label" for="description">Description</label>
+          <textarea id="description" rows="7"></textarea>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label class="label" for="price">Prix (€)</label>
+            <input id="price" type="text" inputmode="decimal" autocomplete="off" placeholder="12,50" />
+          </div>
+          <div class="field">
+            <label class="label" for="condition">État</label>
+            <select id="condition">
+              <option value="">Non précisé</option>
+              <option>Neuf avec étiquette</option>
+              <option>Neuf sans étiquette</option>
+              <option>Très bon état</option>
+              <option>Bon état</option>
+              <option>Satisfaisant</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend class="label">Publier sur</legend>
+          <label class="check"><input type="checkbox" id="site-vinted" checked /> Vinted</label>
+          <label class="check"><input type="checkbox" id="site-leboncoin" checked /> Leboncoin</label>
+        </fieldset>
+
+        <div class="actions">
+          <button id="publish-btn" class="primary" type="button">Enregistrer et publier</button>
+          <button type="submit">Enregistrer</button>
+          <button id="cancel-btn" type="button">Annuler</button>
+        </div>
+        <button id="delete-btn" class="danger" type="button" hidden>Supprimer l’annonce</button>
+      </form>
+    </section>
+
+    <script src="panel.js"></script>
+  </body>
+</html>

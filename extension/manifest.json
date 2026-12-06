@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Double annonce",
+  "description": "Saisis ton annonce une fois, puis préremplis les formulaires de dépôt Vinted et Leboncoin.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "unlimitedStorage", "sidePanel"],
+  "action": { "default_title": "Ouvrir Double annonce" },
+  "side_panel": { "default_path": "panel/panel.html" },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.vinted.fr/*"],
+      "js": ["content/vinted.js", "content/filler.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.leboncoin.fr/*"],
+      "js": ["content/leboncoin.js", "content/filler.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
